@@ -1,0 +1,72 @@
+<resources>
+    <string name="app_name">LUXE Music</string>
+    <string name="app_short_name">LUXE</string>
+
+    <!-- Permissions -->
+    <string name="permission_audio_record_desc">Allows LUXE to visualize audio playback</string>
+    <string name="permission_storage_desc">Allows LUXE to access your music folder</string>
+    <string name="permission_notification_desc">Allows playback controls in notifications</string>
+
+    <!-- UI -->
+    <string name="welcome_title">Your music.\n<em>Your device.</em></string>
+    <string name="welcome_subtitle">PRIVATE • OFFLINE • AD-FREE</string>
+    <string name="choose_folder">SELECT MUSIC FOLDER</string>
+    <string name="folder_status">Pick the folder that holds your music. Nothing leaves your phone.</string>
+    <string name="no_music_found">No supported music files were found.</string>
+
+    <!-- Library -->
+    <string name="library_title">Your Library</string>
+    <string name="tracks">Tracks</string>
+    <string name="playlists">Playlists</string>
+    <string name="favorites">Favorites</string>
+    <string name="recent">Recent</string>
+    <string name="search_hint">Search your music…</string>
+    <string name="sort_title_az">Song title A–Z</string>
+    <string name="sort_title_za">Song title Z–A</string>
+    <string name="sort_added_new">Date added, newest</string>
+    <string name="sort_added_old">Date added, oldest</string>
+    <string name="sort_recent">Recently played</string>
+    <string name="sort_most_played">Most played</string>
+    <string name="playing_consecutive">Consecutive</string>
+    <string name="playing_random">Random</string>
+
+    <!-- Player -->
+    <string name="now_playing">NOW PLAYING</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+    <string name="shuffle">Shuffle</string>
+    <string name="repeat">Repeat</string>
+    <string name="repeat_one">Repeat One</string>
+    <string name="repeat_off">Repeat Off</string>
+    <string name="speed">Speed</string>
+    <string name="slow_reverb">Slow + Reverb</string>
+    <string name="visualizer">Visualizer</string>
+    <string name="more_options">More</string>
+    <string name="lyrics">Lyrics</string>
+    <string name="sleep_timer">Sleep Timer</string>
+    <string name="queue">Queue</string>
+
+    <!-- Settings -->
+    <string name="appearance">Appearance</string>
+    <string name="ui_style">UI Style</string>
+    <string name="accent_theme">Accent Theme</string>
+    <string name="font">Font</string>
+    <string name="background">Background</string>
+    <string name="dynamic_colors">Dynamic Album Artwork Colors</string>
+    <string name="crossfade">Crossfade</string>
+    <string name="crossfade_duration">Crossfade Duration</string>
+    <string name="gestures">Gesture Control</string>
+    <string name="keep_screen_on">Keep Screen On</string>
+    <string name="find_duplicates">Find Duplicate Songs</string>
+
+    <!-- Dialogs -->
+    <string name="rename">Rename Song</string>
+    <string name="delete">Delete Song</string>
+    <string name="delete_confirm">This will permanently delete the file from your device. This cannot be undone.</string>
+    <string name="create_playlist">Create Playlist</string>
+    <string name="playlist_name_hint">Playlist name</string>
+    <string name="add_songs">Add Songs</string>
+    <string name="edit_playlist">Edit Playlist</string>
+</resources>

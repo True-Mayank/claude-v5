@@ -1,0 +1,22 @@
+<resources>
+    <!-- Theme variants for accent colors -->
+    <style name="Theme.Luxe.Deluxe" parent="AppTheme">
+        <item name="colorPrimary">@color/accent_deluxe_primary</item>
+        <item name="colorPrimaryContainer">@color/accent_deluxe_secondary</item>
+    </style>
+
+    <style name="Theme.Luxe.Truck" parent="AppTheme">
+        <item name="colorPrimary">@color/accent_truck_primary</item>
+        <item name="colorPrimaryContainer">@color/accent_truck_secondary</item>
+    </style>
+
+    <style name="Theme.Luxe.Sport" parent="AppTheme">
+        <item name="colorPrimary">@color/accent_sport_primary</item>
+        <item name="colorPrimaryContainer">@color/accent_sport_secondary</item>
+    </style>
+
+    <!-- Dynamic color theme (Material You) -->
+    <style name="Theme.Luxe.Dynamic" parent="AppTheme">
+        <!-- Colors will be set dynamically -->
+    </style>
+</resources>

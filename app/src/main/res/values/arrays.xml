@@ -1,0 +1,125 @@
+<resources>
+    <string-array name="ui_styles">
+        <item>default</item>
+        <item>neumorphism</item>
+        <item>glassmorphism</item>
+        <item>liquid-glass</item>
+        <item>spatial</item>
+    </string-array>
+
+    <string-array name="ui_style_labels">
+        <item>Default</item>
+        <item>Neumorphism</item>
+        <item>Glassmorphism</item>
+        <item>Liquid Glass</item>
+        <item>Spatial UI</item>
+    </string-array>
+
+    <string-array name="accent_themes">
+        <item>deluxe</item>
+        <item>truck</item>
+        <item>sport</item>
+    </string-array>
+
+    <string-array name="accent_theme_labels">
+        <item>Deluxe</item>
+        <item>Warm</item>
+        <item>Sport</item>
+    </string-array>
+
+    <string-array name="font_families">
+        <item>sans-serif</item>
+        <item>sans-serif-condensed</item>
+        <item>sans-serif-light</item>
+        <item>serif</item>
+        <item>monospace</item>
+        <item>cursive</item>
+    </string-array>
+
+    <string-array name="font_family_labels">
+        <item>Modern (System Sans)</item>
+        <item>Condensed</item>
+        <item>Light</item>
+        <item>Serif</item>
+        <item>Monospace</item>
+        <item>Casual</item>
+    </string-array>
+
+    <string-array name="wallpapers">
+        <item>wall1</item>
+        <item>wall2</item>
+        <item>wall3</item>
+        <item>wall4</item>
+    </string-array>
+
+    <string-array name="wallpaper_labels">
+        <item>Default</item>
+        <item>Gold</item>
+        <item>Midnight</item>
+        <item>Aurora</item>
+    </string-array>
+
+    <string-array name="visualizer_styles">
+        <item>bars</item>
+        <item>wave</item>
+        <item>circle</item>
+    </string-array>
+
+    <string-array name="visualizer_style_labels">
+        <item>Bars</item>
+        <item>Wave</item>
+        <item>Circle</item>
+    </string-array>
+
+    <string-array name="sort_modes">
+        <item>title-az</item>
+        <item>title-za</item>
+        <item>added-new</item>
+        <item>added-old</item>
+        <item>recent</item>
+        <item>most-played</item>
+    </string-array>
+
+    <string-array name="sort_mode_labels">
+        <item>Song title A–Z</item>
+        <item>Song title Z–A</item>
+        <item>Date added, newest</item>
+        <item>Date added, oldest</item>
+        <item>Recently played</item>
+        <item>Most played</item>
+    </string-array>
+
+    <string-array name="view_modes">
+        <item>list</item>
+        <item>grid</item>
+        <item>waterfall</item>
+    </string-array>
+
+    <string-array name="view_mode_labels">
+        <item>List</item>
+        <item>Grid</item>
+        <item>Waterfall</item>
+    </string-array>
+
+    <string-array name="playing_orders">
+        <item>consecutive</item>
+        <item>random</item>
+    </string-array>
+
+    <string-array name="playing_order_labels">
+        <item>Consecutive</item>
+        <item>Random</item>
+    </string-array>
+
+    <string-array name="repeat_modes">
+        <item>off</item>
+        <item>one</item>
+        <item>all</item>
+    </string-array>
+
+    <string-array name="repeat_mode_labels">
+        <item>Off</item>
+        <item>Repeat One</item>
+        <item>Repeat All</item>
+    </string-array>
+</resources>

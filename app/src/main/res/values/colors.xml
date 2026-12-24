@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Colors -->
+    <color name="accent_deluxe_primary">#D7B56D</color>
+    <color name="accent_deluxe_secondary">#F2D79C</color>
+    <color name="accent_truck_primary">#C98B4B</color>
+    <color name="accent_truck_secondary">#F0C18B</color>
+    <color name="accent_sport_primary">#D65C5C</color>
+    <color name="accent_sport_secondary">#FFAAAA</color>
+
+    <!-- Backgrounds -->
+    <color name="luxe_bg">#09090B</color>
+    <color name="luxe_surface">#111115</color>
+    <color name="luxe_surface_variant">#17171C</color>
+    <color name="luxe_surface_elevated">#1E1E26</color>
+
+    <!-- Text -->
+    <color name="luxe_on_primary">#14120D</color>
+    <color name="luxe_on_surface">#F5F4EF</color>
+    <color name="luxe_on_surface_variant">#9B9AA1</color>
+    <color name="luxe_on_background">#F5F4EF</color>
+
+    <!-- Adaptive Icon -->
+    <color name="ic_launcher_background">#09090B</color>
+    <color name="ic_launcher_foreground">#D7B56D</color>
+
+    <!-- System -->
+    <color name="transparent">#00000000</color>
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- State -->
+    <color name="error">#CF6679</color>
+    <color name="success">#4CAF50</color>
+    <color name="warning">#FFB74D</color>
+    <color name="info">#29B6F6</color>
+
+    <!-- Dividers -->
+    <color name="divider">#29292F</color>
+    <color name="divider_strong">#3A3A40</color>
+</resources>

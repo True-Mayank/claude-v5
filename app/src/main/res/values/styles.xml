@@ -1,0 +1,79 @@
+<resources>
+    <!-- Base Theme -->
+    <style name="AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/accent_deluxe_primary</item>
+        <item name="colorPrimaryContainer">@color/accent_deluxe_secondary</item>
+        <item name="colorSecondary">@color/accent_deluxe_primary</item>
+        <item name="colorSurface">@color/luxe_surface</item>
+        <item name="colorOnPrimary">@color/luxe_on_primary</item>
+        <item name="colorOnSurface">@color/luxe_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/luxe_on_surface_variant</item>
+
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+
+        <item name="android:windowBackground">@color/luxe_bg</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+
+        <item name="android:fontFamily">@font/luxe_font</item>
+    </style>
+
+    <!-- UI Style Variants -->
+    <style name="AppTheme.Neumorphism" parent="AppTheme">
+        <item name="colorSurface">@color/luxe_surface</item>
+        <item name="colorSurfaceVariant">@color/luxe_surface_variant</item>
+    </style>
+
+    <style name="AppTheme.Glassmorphism" parent="AppTheme">
+        <item name="colorSurface">@color/luxe_surface</item>
+        <item name="android:windowBackground">@drawable/bg_glassmorphism</item>
+    </style>
+
+    <style name="AppTheme.LiquidGlass" parent="AppTheme">
+        <item name="colorSurface">@color/luxe_surface</item>
+        <item name="android:windowBackground">@drawable/bg_liquid_glass</item>
+    </style>
+
+    <style name="AppTheme.Spatial" parent="AppTheme">
+        <item name="colorSurface">@color/luxe_surface</item>
+        <item name="android:windowBackground">@drawable/bg_spatial</item>
+    </style>
+
+    <!-- Splash Theme -->
+    <style name="Theme.Luxe.Splash" parent="AppTheme">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+        <item name="android:windowSplashScreenBackground">@color/luxe_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_animated</item>
+        <item name="android:windowSplashScreenAnimationDuration">300</item>
+    </style>
+
+    <!-- Dialog Theme -->
+    <style name="Theme.Luxe.Dialog" parent="Theme.Material3.DayNight.Dialog">
+        <item name="android:windowBackground">@color/luxe_surface</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowMinWidthMajor">90%</item>
+        <item name="android:windowMinWidthMinor">90%</item>
+    </style>
+
+    <!-- Bottom Sheet Theme -->
+    <style name="Theme.Luxe.BottomSheet" parent="Theme.Material3.DayNight.BottomSheetDialog">
+        <item name="android:windowBackground">@color/transparent</item>
+        <item name="bottomSheetStyle">@style/Widget.Luxe.BottomSheet</item>
+    </style>
+
+    <style name="Widget.Luxe.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Luxe.BottomSheet</item>
+    </style>
+
+    <style name="ShapeAppearance.Luxe.BottomSheet" parent="">
+        <item name="cornerFamilyTopLeft">rounded</item>
+        <item name="cornerFamilyTopRight">rounded</item>
+        <item name="cornerSizeTopLeft">24dp</item>
+        <item name="cornerSizeTopRight">24dp</item>
+    </style>
+</resources>

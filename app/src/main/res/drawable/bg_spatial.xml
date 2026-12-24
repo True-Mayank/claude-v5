@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/luxe_bg" />
+    <item>
+        <shape>
+            <gradient
+                android:startColor="#33D7B56D"
+                android:endColor="#00D7B56D"
+                android:angle="45"
+                android:type="radial"
+                android:gradientRadius="150%"/>
+        </shape>
+    </item>
+</layer-list>
