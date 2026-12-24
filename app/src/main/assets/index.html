@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<title>LUXE Music</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app" id="app">
+
+<!-- =========================================================
+     TOP BAR
+========================================================= -->
+<header class="topbar">
+  <div>
+    <div class="brand">LUXE<span>•</span></div>
+    <div class="subtitle">OFFLINE MUSIC</div>
+  </div>
+  <button id="themeBtn" class="icon-btn" title="Customize appearance" aria-label="Customize appearance">✦</button>
+</header>
+
+
+<!-- =========================================================
+     MAIN CONTENT
+========================================================= -->
+<main>
+
+  <!-- ---------------------------------------------------------
+       WELCOME SCREEN
+  --------------------------------------------------------- -->
+  <section id="welcome" class="welcome screen">
+    <div class="hero-ring">
+      <div class="hero-note">♪</div>
+    </div>
+    <p class="eyebrow">PRIVATE • OFFLINE • AD-FREE</p>
+    <h1>Your music.<br><em>Your device.</em></h1>
+    <p class="muted">Choose your music folder and LUXE will build your personal offline library. Your music stays on your device.</p>
+    <button id="chooseFolderBtn" class="primary-btn">SELECT MUSIC FOLDER</button>
+    <input id="folderInput" type="file" webkitdirectory directory multiple accept="audio/*" hidden>
+    <p id="folderStatus" class="tiny">Pick the folder that holds your music. Nothing leaves your phone.</p>
+  </section>
+
+
+  <!-- ---------------------------------------------------------
+       LIBRARY SCREEN
+  --------------------------------------------------------- -->
+  <section id="library" class="screen hidden">
+
+    <div class="greeting">
+      <div>
+        <p class="eyebrow">YOUR LIBRARY</p>
+        <h1 id="hello">LUXE Music</h1>
+      </div>
+      <div class="greeting-actions">
+        <button id="rouletteBtn" class="small-btn" type="button" title="Music Roulette: play a surprise song" aria-label="Music Roulette">🎲 Roulette</button>
+        <button id="rescanBtn" class="small-btn" type="button" aria-label="Rescan music folder">↻ Rescan</button>
+      </div>
+    </div>
+
+    <!-- Four Category Tiles -->
+    <section id="homeContent" class="home-content">
+      <div class="library-actions main-category-actions">
+        <button class="library-action" data-library="songs" type="button" aria-label="All songs">
+          <span class="action-icon">♫</span><strong>Tracks</strong><small id="homeSongCount">0 tracks</small>
+        </button>
+        <button class="library-action" data-library="playlists" type="button" aria-label="Playlists">
+          <span class="action-icon">☷</span><strong>Playlists</strong><small id="homePlaylistCount">0 playlists</small>
+        </button>
+        <button class="library-action" data-library="favorites" type="button" aria-label="Favorite songs">
+          <span class="action-icon">♡</span><strong>Favorites</strong><small id="homeFavoriteCount">0 songs</small>
+        </button>
+        <button class="library-action" data-library="recent" type="button" aria-label="Recently played">
+          <span class="action-icon">◷</span><strong>Recent</strong><small>Recently played</small>
+        </button>
+      </div>
+    </section>
+
+    <!-- Search -->
+    <div class="searchbox">
+      <span>⌕</span>
+      <input id="search" placeholder="Search your music..." autocomplete="off" aria-label="Search music">
+    </div>
+
+    <!-- Breadcrumb -->
+    <div id="breadcrumb" class="breadcrumb hidden" aria-label="Navigation"></div>
+
+    <!-- Section Title & View Tools -->
+    <div class="section-title">
+      <h2 id="sectionHeading">Your Music</h2>
+      <div class="view-tools">
+        <span id="resultCount" aria-live="polite"></span>
+        <button id="sortBtn" class="view-btn menu-trigger" type="button" title="View, sort and playing order" aria-label="View, sort and playing order">☰</button>
+      </div>
+    </div>
+
+    <!-- Sort Menu -->
+    <div id="sortMenu" class="sort-menu hidden" role="menu" aria-label="Sort options">
+      <div class="sort-menu-title">VIEW</div>
+      <button role="menuitem" data-setting="view" data-value="list">List view</button>
+      <button role="menuitem" data-setting="view" data-value="waterfall">Waterfall view</button>
+      <button role="menuitem" data-setting="view" data-value="grid">Grid view</button>
+      <div class="sort-menu-title">SORT ORDER</div>
+      <button role="menuitem" data-setting="sort" data-value="title-az">Song title A–Z</button>
+      <button role="menuitem" data-setting="sort" data-value="title-za">Song title Z–A</button>
+      <button role="menuitem" data-setting="sort" data-value="added-new">Date added, newest</button>
+      <button role="menuitem" data-setting="sort" data-value="added-old">Date added, oldest</button>
+      <button role="menuitem" data-setting="sort" data-value="recent">Recently played</button>
+      <button role="menuitem" data-setting="sort" data-value="most-played">Most played</button>
+      <div class="sort-menu-title">PLAYING ORDER</div>
+      <button role="menuitem" data-setting="playing" data-value="consecutive">Consecutive</button>
+      <button role="menuitem" data-setting="playing" data-value="random">Random</button>
+    </div>
+
+    <!-- Song List (List View) -->
+    <div id="songList" class="song-list" role="list" aria-label="Songs"></div>
+
+    <!-- Collection Grid (Grid/Waterfall) -->
+    <div id="collectionGrid" class="collection-grid hidden" role="list" aria-label="Collections"></div>
+
+    <!-- Playlist Grid -->
+    <div id="playlistGrid" class="playlist-grid hidden" role="list" aria-label="Playlists"></div>
+
+    <!-- Empty State -->
+    <div id="empty" class="empty hidden" aria-live="polite">Nothing matches your search.</div>
+
+  </section>
+
+</main>
+
+
+<!-- =========================================================
+     MINI PLAYER
+========================================================= -->
+<div id="miniPlayer" class="mini-player hidden" role="region" aria-label="Mini player">
+  <div class="mini-swipe-handle" aria-hidden="true"></div>
+  <div class="mini-art-wrap" id="miniSeekRing" role="slider" aria-label="Song progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+    <svg class="mini-progress-ring" viewBox="0 0 64 64" aria-hidden="true">
+      <circle class="mini-progress-track" cx="32" cy="32" r="29"></circle>
+      <circle id="miniProgressCircle" class="mini-progress-value" cx="32" cy="32" r="29"></circle>
+    </svg>
+    <div id="miniArt" class="art small-art no-artwork">♪</div>
+  </div>
+  <div class="mini-info">
+    <strong id="miniTitle">Nothing playing</strong>
+    <span id="miniArtist">Choose a song</span>
+  </div>
+  <div class="mini-controls" aria-label="Playback controls">
+    <button id="miniPrevious" class="mini-skip" type="button" aria-label="Previous song" title="Previous song">‹|</button>
+    <button id="miniPlay" class="play-circle" type="button" aria-label="Play" title="Play">▶</button>
+    <button id="miniNext" class="mini-skip" type="button" aria-label="Next song" title="Next song">|›</button>
+  </div>
+</div>
+
+
+<!-- =========================================================
+     FULL PLAYER MODAL
+========================================================= -->
+<div id="playerModal" class="player-modal hidden" role="dialog" aria-modal="true" aria-label="Full screen player">
+  <button id="closePlayer" class="close-player" type="button" aria-label="Minimize player" title="Minimize player">⌄</button>
+  <div class="player-content">
+    <div id="bigArt" class="art big-art no-artwork">♪</div>
+    <p class="eyebrow">NOW PLAYING</p>
+    <h2 id="bigTitle">Nothing playing</h2>
+    <p id="bigArtist" class="muted">Choose a song</p>
+    <p id="bigMeta" class="player-meta">Local Music</p>
+    <input id="progress" class="progress" type="range" min="0" max="100" value="0" aria-label="Song progress">
+    <div class="time-row">
+      <span id="currentTime">0:00</span>
+      <span id="duration">0:00</span>
+    </div>
+    <div class="controls">
+      <button id="shuffleBtn" class="control" type="button" aria-label="Shuffle" title="Shuffle">⤨</button>
+      <button id="prevBtn" class="control" type="button" aria-label="Previous" title="Previous">◀</button>
+      <button id="bigPlay" class="big-play" type="button" aria-label="Play" title="Play">▶</button>
+      <button id="nextBtn" class="control" type="button" aria-label="Next" title="Next">▶</button>
+      <button id="repeatBtn" class="control" type="button" aria-label="Repeat off" title="Repeat off">↻</button>
+    </div>
+    <div class="volume-row">
+      <span aria-hidden="true">🔊</span>
+      <input id="volume" type="range" min="0" max="1" step=".01" value=".85" aria-label="Volume">
+    </div>
+    <div class="player-tools" aria-label="Sound and player tools">
+      <button id="speedBtn" class="small-btn tool-chip" type="button" title="Playback speed" aria-label="Playback speed">1.0x</button>
+      <button id="slowBtn" class="small-btn tool-chip" type="button" title="Slow + Reverb" aria-label="Slow and reverb">Slow + Reverb</button>
+      <button id="vizBtn" class="small-btn tool-chip" type="button" title="Full-screen visualizer" aria-label="Visualizer">◉ Visualizer</button>
+      <button id="playerMoreBtn" class="small-btn tool-chip" type="button" title="More options" aria-label="More options">⋯ More</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- =========================================================
+     OVERLAY PANELS
+========================================================= -->
+
+<!-- Theme Panel -->
+<div id="themePanel" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="themeTitle">
+  <div class="settings-panel">
+    <div class="settings-header">
+      <div><p class="eyebrow">APPEARANCE</p><h2 id="themeTitle">Customize LUXE</h2></div>
+      <button id="closeTheme" class="panel-close" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="setting-group ui-style-group">
+      <label>UI Style</label>
+      <p class="setting-description">Change the complete look of LUXE. Your music and playlists stay the same.</p>
+      <div class="ui-style-options">
+        <button type="button" class="ui-style-option active" data-ui-style="default" aria-pressed="true"><span class="ui-style-swatch swatch-default"><i></i><i></i><i></i></span><strong>Default</strong><small>Original LUXE</small></button>
+        <button type="button" class="ui-style-option" data-ui-style="neumorphism" aria-pressed="false"><span class="ui-style-swatch swatch-neumorphism"><i></i><i></i><i></i></span><strong>Neumorphism</strong><small>Soft surfaces</small></button>
+        <button type="button" class="ui-style-option" data-ui-style="glassmorphism" aria-pressed="false"><span class="ui-style-swatch swatch-glass"><i></i><i></i><i></i></span><strong>Glassmorphism</strong><small>Frosted glass</small></button>
+        <button type="button" class="ui-style-option" data-ui-style="liquid-glass" aria-pressed="false"><span class="ui-style-swatch swatch-liquid"><i></i><i></i><i></i></span><strong>Liquid Glass</strong><small>Glossy and fluid</small></button>
+        <button type="button" class="ui-style-option" data-ui-style="spatial" aria-pressed="false"><span class="ui-style-swatch swatch-spatial"><i></i><i></i><i></i></span><strong>Spatial UI</strong><small>Layered depth</small></button>
+      </div>
+    </div>
+    <div class="setting-group">
+      <label>Accent Theme</label>
+      <div class="theme-options">
+        <button data-theme-choice="deluxe" aria-pressed="true"><span class="theme-dot deluxe-dot" aria-hidden="true"></span>Deluxe</button>
+        <button data-theme-choice="truck" aria-pressed="false"><span class="theme-dot truck-dot" aria-hidden="true"></span>Warm</button>
+        <button data-theme-choice="sport" aria-pressed="false"><span class="theme-dot sport-dot" aria-hidden="true"></span>Sport</button>
+      </div>
+    </div>
+    <div class="setting-group">
+      <label>Font</label>
+      <select id="fontSelect" aria-label="Font family">
+        <option value="sans-serif">Modern (System Sans)</option>
+        <option value="sans-serif-condensed">Condensed</option>
+        <option value="sans-serif-light">Light</option>
+        <option value="serif">Serif</option>
+        <option value="monospace">Monospace</option>
+        <option value="cursive">Casual</option>
+      </select>
+      <small>The browser can only use fonts available on the device.</small>
+    </div>
+    <div class="setting-group">
+      <label>Background</label>
+      <div class="wallpaper-grid">
+        <button class="wallpaper preset-wall-1" data-wallpaper="wall1" aria-pressed="true">Default</button>
+        <button class="wallpaper preset-wall-2" data-wallpaper="wall2" aria-pressed="false">Gold</button>
+        <button class="wallpaper preset-wall-3" data-wallpaper="wall3" aria-pressed="false">Midnight</button>
+        <button class="wallpaper preset-wall-4" data-wallpaper="wall4" aria-pressed="false">Aurora</button>
+      </div>
+    </div>
+    <div class="setting-group luxe-settings-group">
+      <label>Playback &amp; Library</label>
+      <p class="setting-description">Extra features. Your choices are saved on this device.</p>
+      <div class="luxe-row">
+        <span class="luxe-row-text"><strong>Crossfade</strong><small id="cfNote">The end of one song fades out while the next fades in.</small></span>
+        <input id="cfSwitch" class="luxe-toggle" type="checkbox" aria-label="Enable crossfade">
+      </div>
+      <div class="luxe-slider-row">
+        <input id="cfSeconds" type="range" min="1" max="12" step="1" value="4" aria-label="Crossfade duration in seconds">
+        <span id="cfLabel" class="luxe-value">4 s</span>
+      </div>
+      <div class="luxe-row">
+        <span class="luxe-row-text"><strong>Gesture control</strong><small>Swipe left/right for next/previous, double-tap to play/pause, swipe up/down on left for brightness, right for volume.</small></span>
+        <input id="gestureSwitch" class="luxe-toggle" type="checkbox" aria-label="Enable gesture control">
+      </div>
+      <div class="luxe-row">
+        <span class="luxe-row-text"><strong>Dynamic album artwork colors</strong><small>The player takes its colors from the album art of the current song.</small></span>
+        <input id="dynArtSwitch" class="luxe-toggle" type="checkbox" aria-label="Enable dynamic artwork colors">
+      </div>
+      <button id="dupFinderBtn" class="secondary-btn luxe-wide-btn" type="button">Find duplicate songs</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Create Playlist Panel -->
+<div id="playlistCreatePanel" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="createPlaylistTitle">
+  <div class="dialog">
+    <div class="dialog-header"><div><p class="eyebrow">NEW PLAYLIST</p><h2 id="createPlaylistTitle">Create Playlist</h2></div><button id="closePlaylistCreate" class="panel-close" type="button" aria-label="Close">×</button></div>
+    <input id="playlistNameInput" class="dialog-input" placeholder="Playlist name" maxlength="50" aria-label="Playlist name">
+    <button id="createPlaylistConfirm" class="primary-btn" type="button">CREATE PLAYLIST</button>
+  </div>
+</div>
+
+
+<!-- Add Songs Panel -->
+<div id="addSongsPanel" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="addSongsTitle">
+  <div class="dialog add-songs-dialog">
+    <div class="dialog-header"><div><p class="eyebrow">PLAYLIST</p><h2 id="addSongsTitle">Add Songs</h2></div><button id="closeAddSongs" class="panel-close" type="button" aria-label="Close">×</button></div>
+    <div class="add-song-search"><span>⌕</span><input id="addSongSearch" placeholder="Search songs..." aria-label="Search songs to add"></div>
+    <div id="addSongList" class="add-song-list" role="list" aria-label="Available songs"></div>
+    <button id="doneAddSongs" class="primary-btn" type="button">DONE</button>
+  </div>
+</div>
+
+
+<!-- Playlist Detail Panel -->
+<div id="playlistPanel" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="playlistPanelTitle">
+  <div class="dialog playlist-dialog">
+    <div class="dialog-header"><div><p class="eyebrow">PLAYLIST</p><h2 id="playlistPanelTitle">Playlist</h2></div><button id="closePlaylistPanel" class="panel-close" type="button" aria-label="Close">×</button></div>
+    <div class="playlist-actions">
+      <button id="playlistPlayBtn" class="primary-btn" type="button">▶ PLAY</button>
+      <button id="playlistAddBtn" class="secondary-btn" type="button">+ ADD SONGS</button>
+    </div>
+    <div class="playlist-library-tools">
+      <div class="searchbox playlist-searchbox"><span>⌕</span><input id="playlistSongSearch" placeholder="Search this playlist..." autocomplete="off" aria-label="Search playlist"></div>
+      <button id="playlistSortBtn" class="view-btn menu-trigger" type="button" title="Playlist view, sort and playing order" aria-label="Playlist view, sort and playing order">☰</button>
+      <div id="playlistSortMenu" class="sort-menu playlist-sort-menu hidden" role="menu" aria-label="Playlist sort options">
+        <div class="sort-menu-title">VIEW</div>
+        <button role="menuitem" data-playlist-setting="view" data-value="list">List view</button>
+        <button role="menuitem" data-playlist-setting="view" data-value="waterfall">Waterfall view</button>
+        <button role="menuitem" data-playlist-setting="view" data-value="grid">Grid view</button>
+        <div class="sort-menu-title">SORT ORDER</div>
+        <button role="menuitem" data-playlist-setting="sort" data-value="title-az">Song title A–Z</button>
+        <button role="menuitem" data-playlist-setting="sort" data-value="title-za">Song title Z–A</button>
+        <button role="menuitem" data-playlist-setting="sort" data-value="added-new">Date added, newest</button>
+        <button role="menuitem" data-playlist-setting="sort" data-value="added-old">Date added, oldest</button>
+        <button role="menuitem" data-playlist-setting="sort" data-value="recent">Recently played</button>
+        <button role="menuitem" data-playlist-setting="sort" data-value="most-played">Most played</button>
+        <div class="sort-menu-title">PLAYING ORDER</div>
+        <button role="menuitem" data-playlist-setting="playing" data-value="consecutive">Consecutive</button>
+        <button role="menuitem" data-playlist-setting="playing" data-value="random">Random</button>
+      </div>
+    </div>
+    <div id="playlistSongs" class="playlist-songs" role="list" aria-label="Playlist songs"></div>
+  </div>
+</div>
+
+
+<!-- Toast & Gesture HUD -->
+<div id="luxeToast" class="luxe-toast hidden" role="status" aria-live="polite"></div>
+<div id="gestureHud" class="gesture-hud hidden" aria-hidden="true">
+  <span id="gestureHudIcon" class="gesture-hud-icon"></span>
+  <span id="gestureHudText" class="gesture-hud-text"></span>
+  <div id="gestureHudBar" class="gesture-hud-bar"><i></i></div>
+</div>
+
+
+<!-- Song Menu -->
+<div id="songMenuPanel" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="songMenuTitle">
+  <div class="dialog luxe-dialog">
+    <div class="dialog-header"><div><p class="eyebrow">SONG</p><h2 id="songMenuTitle">Song</h2><p id="songMenuArtist" class="muted"></p></div><button id="closeSongMenu" class="panel-close" type="button" aria-label="Close">×</button></div>
+    <div class="luxe-menu-list">
+      <button id="menuRename" class="secondary-btn" type="button">✎  Rename song</button>
+      <button id="menuDelete" class="secondary-btn luxe-danger" type="button">🗑  Delete from device</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Rename Panel -->
+<div id="renamePanel" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="renameTitleLabel">
+  <div class="dialog luxe-dialog">
+    <div class="dialog-header"><div><p class="eyebrow">RENAME</p><h2 id="renameTitleLabel">Rename Song</h2></div><button id="closeRename" class="panel-close" type="button" aria-label="Close">×</button></div>
+    <input id="renameTitle" class="dialog-input" placeholder="Song title" maxlength="120" autocomplete="off" aria-label="Song title">
+    <input id="renameArtist" class="dialog-input" placeholder="Artist (optional)" maxlength="120" autocomplete="off" aria-label="Artist">
+    <p id="renameNote" class="setting-description"></p>
+    <button id="renameSave" class="primary-btn" type="button">SAVE NAME</button>
+  </div>
+</div>
+
+
+<!-- Delete Panel -->
+<div id="deletePanel" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+  <div class="dialog luxe-dialog">
+    <div class="dialog-header"><div><p class="eyebrow">DELETE</p><h2 id="deleteTitle">Delete this song?</h2></div><button id="closeDelete" class="panel-close" type="button" aria-label="Close">×</button></div>
+    <p id="deleteText" class="setting-description"></p>
+    <div class="playlist-actions">
+      <button id="deleteCancel" class="secondary-btn" type="button">CANCEL</button>
+      <button id="deleteConfirm" class="danger-btn" type="button">DELETE</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Playback Speed Panel -->
+<div id="speedPanel" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="speedTitle">
+  <div class="dialog luxe-dialog">
+    <div class="dialog-header"><div><p class="eyebrow">PLAYBACK</p><h2 id="speedTitle">Playback Speed</h2></div><button id="closeSpeed" class="panel-close" type="button" aria-label="Close">×</button></div>
+    <div class="luxe-big-value" id="speedValue">1.00x</div>
+    <input id="speedRange" type="range" min="0.5" max="2" step="0.05" value="1" aria-label="Playback speed">
+    <div id="speedChips" class="fx-chips"></div>
+    <p class="setting-description">Changes how fast the song plays without changing its pitch.</p>
+    <div class="luxe-row">
+      <span class="luxe-row-text"><strong>Remember for this song only</strong><small>Other songs keep your main speed.</small></span>
+      <input id="speedSongSwitch" class="luxe-toggle" type="checkbox" aria-label="Remember speed for this song only">
+    </div>
+    <button id="speedReset" class="secondary-btn luxe-wide-btn" type="button">Reset to 1.0x</button>
+  </div>
+</div>
+
+
+<!-- Slow + Reverb Panel -->
+<div id="slowPanel" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="slowTitle">
+  <div class="dialog luxe-dialog">
+    <div class="dialog-header"><div><p class="eyebrow">SOUND</p><h2 id="slowTitle">Slow + Reverb</h2></div><button id="closeSlow" class="panel-close" type="button" aria-label="Close">×</button></div>
+    <div class="luxe-row luxe-row-first">
+      <span class="luxe-row-text"><strong>Slow + Reverb</strong><small>Slows the song down, lowers the pitch and adds echo.</small></span>
+      <input id="slowOn" class="luxe-toggle" type="checkbox" aria-label="Turn Slow and Reverb on">
+    </div>
+    <label class="luxe-label">Presets</label>
+    <div id="slowPresets" class="fx-chips"></div>
+    <div class="luxe-slider-block"><div class="luxe-slider-head"><span>Speed</span><span id="slowRateVal" class="luxe-value">0.85x</span></div><input id="slowRate" type="range" min="0.5" max="1.5" step="0.01" value="0.85" aria-label="Slow speed"></div>
+    <div class="luxe-slider-block"><div class="luxe-slider-head"><span>Reverb</span><span id="slowReverbVal" class="luxe-value">35%</span></div><input id="slowReverb" type="range" min="0" max="100" step="1" value="35" aria-label="Reverb amount"></div>
+    <div class="luxe-slider-block"><div class="luxe-slider-head"><span>Room size</span><span id="slowRoomVal" class="luxe-value">55%</span></div><input id="slowRoom" type="range" min="0" max="100" step="1" value="55" aria-label="Room size"></div>
+    <div class="luxe-actions"><button id="slowSavePreset" class="small-btn" type="button">+ Save as preset</button><button id="slowReset" class="small-btn" type="button">Reset</button></div>
+    <div id="slowSaveRow" class="luxe-save-row hidden"><input id="slowPresetName" class="dialog-input" placeholder="Preset name" maxlength="30" autocomplete="off" aria-label="Preset name"><button id="slowPresetSave" class="primary-btn" type="button">SAVE</button></div>
+    <div class="luxe-row"><span class="luxe-row-text"><strong>Remember for this song only</strong><small>Each song can have its own settings.</small></span><input id="slowSongSwitch" class="luxe-toggle" type="checkbox" aria-label="Remember Slow and Reverb for this song only"></div>
+    <p id="slowNote" class="setting-description"></p>
+  </div>
+</div>
+
+
+<!-- Duplicate Finder Panel -->
+<div id="duplicatesPanel" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="duplicatesTitle">
+  <div class="dialog luxe-dialog luxe-tall">
+    <div class="dialog-header"><div><p class="eyebrow">LIBRARY</p><h2 id="duplicatesTitle">Duplicate Songs</h2></div><button id="closeDuplicates" class="panel-close" type="button" aria-label="Close">×</button></div>
+    <p id="dupSummary" class="setting-description"></p>
+    <div id="dupList" class="dup-list" role="list" aria-label="Duplicate groups"></div>
+    <button id="dupDelete" class="danger-btn luxe-wide-btn" type="button" disabled>Delete selected</button>
+  </div>
+</div>
+
+
+<!-- Music Roulette Panel -->
+<div id="roulettePanel" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="rouletteHeading">
+  <div class="dialog luxe-dialog luxe-center">
+    <div class="dialog-header"><div><p class="eyebrow">MUSIC ROULETTE</p><h2 id="rouletteHeading">Spinning…</h2></div><button id="closeRoulette" class="panel-close" type="button" aria-label="Close">×</button></div>
+    <div id="rouletteWheel" class="roulette-wheel" aria-label="Roulette wheel"><div id="rouletteArt" class="art big-art roulette-art no-artwork">🎲</div></div>
+    <h3 id="rouletteTitle" class="roulette-title">—</h3>
+    <p id="rouletteArtist" class="muted"></p>
+    <div class="playlist-actions">
+      <button id="rouletteAgain" class="secondary-btn" type="button">🎲 SPIN AGAIN</button>
+      <button id="rouletteDone" class="primary-btn" type="button">DONE</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Full-Screen Visualizer Panel -->
+<div id="visualizerPanel" class="viz-panel hidden" role="region" aria-label="Music visualizer">
+  <canvas id="vizCanvas" aria-label="Audio visualization"></canvas>
+  <div class="viz-top">
+    <button id="vizClose" class="viz-btn" type="button" aria-label="Close visualizer">⌄</button>
+    <button id="vizStyle" class="viz-btn viz-style-btn" type="button" aria-label="Change visualizer style">Bars</button>
+  </div>
+  <div class="viz-bottom">
+    <strong id="vizTitle">Nothing playing</strong>
+    <span id="vizArtist"></span>
+    <div class="viz-controls">
+      <button id="vizPrev" class="viz-btn" type="button" aria-label="Previous song">‹|</button>
+      <button id="vizPlay" class="viz-btn viz-play" type="button" aria-label="Play or pause">▶</button>
+      <button id="vizNext" class="viz-btn" type="button" aria-label="Next song">|›</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Fallback Audio Element (Browser Mode) -->
+<audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
+
+
+<!-- Module Scripts (Load Order Matters) -->
+<script type="module" src="bridge.js"></script>
+<script type="module" src="utils.js"></script>
+<script type="module" src="theme.js"></script>
+<script type="module" src="gestures.js"></script>
+<script type="module" src="visualizer.js"></script>
+<script type="module" src="equalizer.js"></script>
+<script type="module" src="lyrics.js"></script>
+<script type="module" src="settings.js"></script>
+<script type="module" src="library.js"></script>
+<script type="module" src="player.js"></script>
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
